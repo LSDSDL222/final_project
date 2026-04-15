@@ -1,0 +1,213 @@
+{
+  "sample": {
+    "ticker": "AAPL",
+    "rows": 1314,
+    "return_rows": 1314,
+    "start": "2020-01-03",
+    "end": "2025-03-26",
+    "stationary": true,
+    "stationarity": {
+      "ADF": {
+        "Test Statistic": -11.618731543477708,
+        "p-value": 2.4132766897626703e-21,
+        "Lags Used": 8,
+        "Number of Observations Used": 1305,
+        "Critical Values": {
+          "1%": -3.4353708501743654,
+          "5%": -2.8637572934525286,
+          "10%": -2.56795049999266
+        },
+        "Null Hypothesis": "Unit root exists (non-stationary)"
+      },
+      "KPSS": {
+        "Test Statistic": 0.1423054607628273,
+        "p-value": 0.1,
+        "Lags Used": 7,
+        "Critical Values": {
+          "10%": 0.347,
+          "5%": 0.463,
+          "2.5%": 0.574,
+          "1%": 0.739
+        },
+        "Null Hypothesis": "Stationary (level-stationary)"
+      }
+    }
+  },
+  "params": {
+    "test_size": 0.2,
+    "diag_lags": 20,
+    "arima": [
+      1,
+      0,
+      1
+    ],
+    "rf_n_estimators": 200,
+    "rf_max_depth": 5,
+    "lags": 5,
+    "garch": [
+      1,
+      1
+    ]
+  },
+  "metrics": {
+    "Historical Mean": {
+      "MSE": 0.0002380414039464036,
+      "MAE": 0.011183291610105565,
+      "RMSE": 0.0154285904717963,
+      "Directional_Accuracy": 0.583969465648855,
+      "n_common_test": 262
+    },
+    "ARIMA(1,0,1)": {
+      "MSE": 0.0002380444309322159,
+      "MAE": 0.01118360733686517,
+      "RMSE": 0.015428688568125805,
+      "Directional_Accuracy": 0.583969465648855,
+      "n_common_test": 262
+    },
+    "Linear Regression": {
+      "MSE": 0.0002645934195699135,
+      "MAE": 0.012060099113477354,
+      "RMSE": 0.016266327783796608,
+      "Directional_Accuracy": 0.46564885496183206,
+      "n_common_test": 262
+    },
+    "Random Forest": {
+      "MSE": 0.00023859948981950997,
+      "MAE": 0.011201200152993453,
+      "RMSE": 0.015446665977469376,
+      "Directional_Accuracy": 0.5992366412213741,
+      "n_common_test": 262
+    },
+    "GARCH volatility": {
+      "Vol_MSE": 22.15926895984592,
+      "Vol_MAE": 2.549941972811244
+    }
+  },
+  "diagnostics": {
+    "Historical Mean": {
+      "LjungBox": {
+        "lags": 20,
+        "stat": 11.842562532033703,
+        "pvalue": 0.921388238245917,
+        "Null Hypothesis": "No autocorrelation up to the chosen lag"
+      },
+      "JarqueBera": {
+        "stat": 73.77014745838315,
+        "pvalue": 9.572293689365245e-17,
+        "skew": 0.09666031515539518,
+        "kurtosis": 5.587373901863677,
+        "Null Hypothesis": "Residuals are normally distributed"
+      },
+      "ARCH_LM": {
+        "lags": 20,
+        "stat": 9.195871519434759,
+        "pvalue": 0.980525533888565,
+        "Null Hypothesis": "No ARCH effects (homoskedastic residuals)"
+      }
+    },
+    "ARIMA(1,0,1)": {
+      "LjungBox": {
+        "lags": 20,
+        "stat": 11.838049839193355,
+        "pvalue": 0.9215373628708682,
+        "Null Hypothesis": "No autocorrelation up to the chosen lag"
+      },
+      "JarqueBera": {
+        "stat": 73.79460283673015,
+        "pvalue": 9.45595935696966e-17,
+        "skew": 0.09674048716002254,
+        "kurtosis": 5.587793144019079,
+        "Null Hypothesis": "Residuals are normally distributed"
+      },
+      "ARCH_LM": {
+        "lags": 20,
+        "stat": 9.19688525322304,
+        "pvalue": 0.9805126084814789,
+        "Null Hypothesis": "No ARCH effects (homoskedastic residuals)"
+      }
+    },
+    "Linear Regression": {
+      "LjungBox": {
+        "lags": 20,
+        "stat": 44.42704768669247,
+        "pvalue": 0.0013187922325672708,
+        "Null Hypothesis": "No autocorrelation up to the chosen lag"
+      },
+      "JarqueBera": {
+        "stat": 77.21753961162355,
+        "pvalue": 1.707750103245746e-17,
+        "skew": 0.023039764094213475,
+        "kurtosis": 5.659180152651105,
+        "Null Hypothesis": "Residuals are normally distributed"
+      },
+      "ARCH_LM": {
+        "lags": 20,
+        "stat": 10.438728633547967,
+        "pvalue": 0.9595014132047727,
+        "Null Hypothesis": "No ARCH effects (homoskedastic residuals)"
+      }
+    },
+    "Random Forest": {
+      "LjungBox": {
+        "lags": 20,
+        "stat": 11.84539292090911,
+        "pvalue": 0.9212946170310673,
+        "Null Hypothesis": "No autocorrelation up to the chosen lag"
+      },
+      "JarqueBera": {
+        "stat": 75.57708208979483,
+        "pvalue": 3.8783334415978467e-17,
+        "skew": 0.09976218082297945,
+        "kurtosis": 5.623600868701503,
+        "Null Hypothesis": "Residuals are normally distributed"
+      },
+      "ARCH_LM": {
+        "lags": 20,
+        "stat": 10.007202470847915,
+        "pvalue": 0.9680411536029379,
+        "Null Hypothesis": "No ARCH effects (homoskedastic residuals)"
+      }
+    },
+    "GARCH volatility": {
+      "LjungBox": {
+        "lags": 20,
+        "stat": 19.559152578957068,
+        "pvalue": 0.48579246372506024,
+        "Null Hypothesis": "No autocorrelation up to the chosen lag"
+      },
+      "JarqueBera": {
+        "stat": 146.2863325141493,
+        "pvalue": 1.7152463570632015e-32,
+        "skew": 0.131189743842183,
+        "kurtosis": 4.809653172507346,
+        "Null Hypothesis": "Residuals are normally distributed"
+      },
+      "ARCH_LM": {
+        "lags": 20,
+        "stat": 8.907398234576139,
+        "pvalue": 0.9839551912791853,
+        "Null Hypothesis": "No ARCH effects (homoskedastic residuals)"
+      },
+      "LjungBox_Squared": {
+        "lags": 20,
+        "stat": 8.79756402118724,
+        "pvalue": 0.9851355148728183,
+        "Null Hypothesis": "No autocorrelation in squared residuals up to the chosen lag"
+      }
+    }
+  },
+  "rf_features": {
+    "Return_Lag_1": 0.275802,
+    "Return_Lag_2": 0.183424,
+    "Close_Lag_1": 0.124257,
+    "Return_Lag_5": 0.119869,
+    "Close_Lag_3": 0.074246
+  },
+  "lr_coeffs": {
+    "Return_Lag_1": -0.66244,
+    "Return_Lag_4": -0.079512,
+    "Return_Lag_2": 0.049664,
+    "Return_Lag_5": 0.037124,
+    "Return_Lag_3": 0.011542
+  }
+}

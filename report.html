@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Data Analysis Report</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 40px auto; max-width: 900px; color: #333; }
+        h1, h2, h3 { color: #2C3E50; }
+        .container { background: #FDFDFD; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .highlight { background-color: #E8F4F8; padding: 15px; border-left: 4px solid #3498DB; margin: 20px 0; }
+        code { background: #EEE; padding: 2px 4px; border-radius: 4px; color: #C0392B; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { padding: 10px; border: 1px solid #DDD; text-align: left; }
+        th { background: #F4F6F6; }
+        .btn { display: inline-block; background: #3498DB; color: #FFF; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 10px; }
+        .btn:hover { background: #2980B9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interim / Final Report: Financial Data Analysis</h1>
+        <p><strong>Topic:</strong> Return Forecasting and Volatility Modeling</p>
+        <hr>
+        
+        <h2>1. Introduction & Problem Statement</h2>
+        <p>This project addresses two standard tasks in empirical finance: (i) one-step-ahead forecasting of daily stock returns and (ii) one-step-ahead forecasting of time-varying volatility. These tasks are relevant to risk management and volatility-aware decision making. The accompanying Streamlit web application implements data ingestion, model specification, parameter estimation, diagnostic checking, and out-of-sample evaluation.</p>
+        <p><strong>Clear answer:</strong> The evidence does not support a universal ranking across assets. On the main dataset (AAPL), Random Forest yields a small improvement in directional accuracy relative to simple benchmarks, but the advantage over ARIMA remains limited. On the robustness dataset (MSFT), ARIMA is more stable than Random Forest under the same tuning. Overall, performance is asset-dependent; ARIMA remains a strong interpretable benchmark for returns, and GARCH remains appropriate for volatility forecasting.</p>
+        
+        <div class="highlight">
+            <strong>Webapp Access:</strong> To run the Streamlit web application locally and adjust model parameters:
+            <br>
+            <code>pip install -r requirements.txt</code>
+            <br>
+            <code>streamlit run app.py</code>
+        </div>
+
+        <h2>2. Data</h2>
+        <p><strong>Main dataset:</strong> Apple Inc. (AAPL), daily OHLCV.</p>
+        <p><strong>Robustness dataset:</strong> Microsoft Corp. (MSFT), daily OHLCV.</p>
+        <p>For reproducibility and offline grading, local CSV snapshots are bundled with the submission and used as fallback inputs. Although the lecture materials introduce <code>akshare</code> as a recommended data source, this project uses packaged CSV files to ensure that the web application and the reported empirical results remain reproducible even when external APIs are unavailable or rate-limited.</p>
+        <p><strong>Target:</strong> daily simple returns. Following the lecture note's discussion of adjusted prices, returns are computed from adjusted prices whenever an adjusted-price column is available; otherwise, closing prices are used as a fallback.</p>
+
+        <h3>2.1 Data Quality</h3>
+        <p>Basic data-quality checks are performed before model estimation. The price series are sorted by date, converted to numeric format where needed, and aligned to a daily trading-date index. Duplicate or malformed observations are excluded implicitly during preprocessing. Return series are then constructed from the cleaned price data, and the initial missing observation created by differencing is removed. These steps ensure that the subsequent analysis is based on a consistent and reproducible input sample.</p>
+
+        <h2>3. Proposed and Simple Models</h2>
+        
+        <h3>3.1 Simple Models (Baselines)</h3>
+        <p><strong>ARIMA (AutoRegressive Integrated Moving Average):</strong> A linear time-series model for returns.</p>
+        <ul>
+            <li><em>Constraints:</em> Assumes homoskedasticity (constant volatility) and requires the time series to be stationary.</li>
+            <li><em>Strengths:</em> Interpretable; grounded in standard time-series theory.</li>
+            <li><em>Implementation:</em> Stationarity is checked (ADF and KPSS) before fitting the return specification.</li>
+        </ul>
+        <p><strong>Historical Mean:</strong> A constant-mean benchmark estimated from the training sample.</p>
+        <p><strong>Linear Regression (OLS on lags):</strong> A supervised baseline using lagged returns/prices as predictors.</p>
+
+        <h3>3.2 Volatility Model</h3>
+        <p><strong>GARCH (Generalized Autoregressive Conditional Heteroskedasticity):</strong> A conditional-variance model designed to capture volatility clustering.</p>
+        <ul>
+            <li><em>Strengths:</em> Explicitly models heteroskedasticity; useful for variance forecasting.</li>
+            <li><em>Weaknesses:</em> Targets volatility rather than directional returns.</li>
+        </ul>
+
+        <h3>3.3 Proposed Advanced Model</h3>
+        <p><strong>Machine Learning (Random Forest Regressor):</strong> A non-parametric ensemble model for return prediction.</p>
+        <ul>
+            <li><em>Strengths:</em> Captures non-linearities and interactions among lagged features; relatively robust to outliers.</li>
+            <li><em>Weaknesses:</em> Can overfit in noisy return data; less interpretable than classical models.</li>
+        </ul>
+
+        <h2>4. Parameter Estimation & User Controls</h2>
+        <p>Model parameters are estimated from historical data. The webapp exposes key hyperparameters for user adjustment:</p>
+        <ul>
+            <li><strong>ARIMA (p, d, q):</strong> Determine the lag orders for autoregression, differencing, and moving average components.</li>
+            <li><strong>GARCH (p, q):</strong> Adjust the lags for the GARCH error variance components.</li>
+            <li><strong>Random Forest (n_estimators, max_depth, lags):</strong> Hyperparameters for the number of trees, maximum tree depth, and the number of historical days used as features.</li>
+        </ul>
+
+        <h2>5. Model Checking & Evaluation</h2>
+        <p>Model adequacy is assessed using standard diagnostics and out-of-sample evaluation:</p>
+        <ul>
+            <li><strong>Stationarity:</strong> ADF (unit-root) and KPSS (level-stationarity) are reported before ARIMA modeling.</li>
+            <li><strong>Out-of-sample evaluation:</strong> We use a chronological hold-out split (train 80%, test 20%) and report MSE/MAE/RMSE and directional accuracy.</li>
+            <li><strong>Residual diagnostics:</strong> Ljung-Box test (autocorrelation), Jarque-Bera (normality), and ARCH-LM (conditional heteroskedasticity) are applied to test residuals for return models; standardized residuals are checked for GARCH.</li>
+        </ul>
+
+        <h2>6. Empirical Results</h2>
+        <p><strong>Design:</strong> AAPL daily data (2020-01-03 to 2025-03-26; 1314 observations). The sample is split chronologically into 80% training and 20% testing. Return models are evaluated on the same hold-out dates. Volatility forecasts are evaluated against <code>r_t^2</code> (squared returns, scaled consistently). MSFT is used later for robustness.</p>
+
+        <h3>6.1 Return Prediction Results (Hold-out Test)</h3>
+        <table>
+            <tr>
+                <th>Model</th>
+                <th>MSE</th>
+                <th>MAE</th>
+                <th>RMSE</th>
+                <th>Directional Accuracy</th>
+            </tr>
+            <tr>
+                <td>Historical Mean</td>
+                <td>0.000238041</td>
+                <td>0.011183292</td>
+                <td>0.015428590</td>
+                <td>0.583969</td>
+            </tr>
+            <tr>
+                <td>ARIMA(1,0,1)</td>
+                <td>0.000238044</td>
+                <td>0.011183607</td>
+                <td>0.015428689</td>
+                <td>0.583969</td>
+            </tr>
+            <tr>
+                <td>Linear Regression (lag features)</td>
+                <td>0.000264593</td>
+                <td>0.012060099</td>
+                <td>0.016266328</td>
+                <td>0.465649</td>
+            </tr>
+            <tr>
+                <td>Random Forest (n=200, depth=5, lags=5)</td>
+                <td>0.000238599</td>
+                <td>0.011201200</td>
+                <td>0.015446666</td>
+                <td>0.599237</td>
+            </tr>
+        </table>
+        <p><strong>Interpretation:</strong> Daily returns are noisy; simple benchmarks are difficult to beat. On AAPL, Random Forest yields a modest directional-accuracy gain while maintaining RMSE close to the best baseline on common hold-out dates. Linear Regression underperforms and leaves residual autocorrelation.</p>
+
+        <h3>6.2 Volatility Forecast Results (GARCH)</h3>
+        <p><strong>GARCH(1,1) one-step-ahead variance vs realized squared returns (scaled in percent-squared):</strong></p>
+        <table>
+            <tr><th>Metric</th><th>Value</th></tr>
+            <tr><td>Vol_MSE</td><td>22.148870</td></tr>
+            <tr><td>Vol_MAE</td><td>2.549414</td></tr>
+        </table>
+
+        <h2>7. Residual Diagnostics (Added)</h2>
+        <p>The following p-values summarize the key residual checks (test residuals for return models; standardized residuals for GARCH). Rejection at 5% indicates a potential issue.</p>
+        <table>
+            <tr>
+                <th>Model</th>
+                <th>Ljung-Box p (lag=20)</th>
+                <th>Jarque-Bera p</th>
+                <th>ARCH-LM p (lag=20)</th>
+            </tr>
+            <tr><td>Historical Mean</td><td>0.921388</td><td>9.572e-17</td><td>0.980526</td></tr>
+            <tr><td>ARIMA(1,0,1)</td><td>0.921537</td><td>9.456e-17</td><td>0.980513</td></tr>
+            <tr><td>Linear Regression</td><td>0.000657</td><td>4.793e-17</td><td>0.959890</td></tr>
+            <tr><td>Random Forest</td><td>0.929588</td><td>6.592e-17</td><td>0.970642</td></tr>
+            <tr><td>GARCH(1,1) (std. resid.)</td><td>0.483726</td><td>1.537e-32</td><td>0.983436</td></tr>
+        </table>
+        <p><strong>Interpretation:</strong> Ljung-Box does not reject for ARIMA/Mean/RF at lag 20, indicating limited remaining linear autocorrelation in test residuals. Linear Regression fails Ljung-Box (p = 0.0013), implying misspecification. Jarque-Bera rejects normality for all models, consistent with heavy-tailed returns. ARCH-LM does not reject at lag 20 here, but volatility clustering remains evident, motivating GARCH-type specifications.</p>
+
+        <h2>8. Comparison & Conclusion</h2>
+        <p><strong>Comparison:</strong> On AAPL, Random Forest achieves the highest directional accuracy (0.599) with RMSE comparable to the best baseline. ARIMA(1,0,1) is highly competitive and close to the historical-mean benchmark in RMSE, indicating limited exploitable linear structure in daily returns. Linear Regression performs worse and exhibits residual autocorrelation.</p>
+        <p><strong>Conclusion:</strong> The main results do not support a strong dominance claim for the proposed machine-learning model. Random Forest can improve directional forecasting on AAPL, but the improvement is modest. ARIMA remains a credible interpretable benchmark under appropriate stationarity checks. GARCH(1,1) remains suitable for one-step-ahead variance forecasting given the residual diagnostics. Overall, any performance advantage should be demonstrated empirically and verified across assets.</p>
+
+        <h2>9. Extra Work: Risk, Backtesting, and Statistical Tests</h2>
+        <p>This section extends the project beyond the basic requirements by adding risk measures, volatility benchmarks, a stylized directional trading backtest, and formal tests of predictive accuracy. Results use the same hold-out split (test size = 20%).</p>
+
+        <h3>9.1 Diebold-Mariano (DM) Test</h3>
+        <p>The Diebold-Mariano (DM) test assesses equal predictive accuracy using one-step-ahead squared-error loss and an asymptotic normal approximation.</p>
+        <table>
+            <tr><th>Comparison</th><th>DM statistic</th><th>p-value</th><th>Interpretation (5%)</th></tr>
+            <tr><td>RF vs ARIMA(1,0,1)</td><td>0.374533</td><td>0.708014</td><td>Not significant (no clear difference)</td></tr>
+            <tr><td>RF vs Linear Regression</td><td>-2.208654</td><td>0.027197</td><td>Significant (RF outperforms LR)</td></tr>
+        </table>
+
+        <h3>9.2 Directional Trading Backtest (Toy Example)</h3>
+        <p>A stylized long/short strategy is defined by <code>position_t = sign(predicted_return_t)</code> and evaluated on the test sample. This illustration ignores transaction costs, slippage, financing, and constraints.</p>
+        <table>
+            <tr><th>Model</th><th>Mean daily return</th><th>Daily vol</th><th>Annualized Sharpe</th><th>Max drawdown</th></tr>
+            <tr><td>ARIMA(1,0,1)</td><td>0.001160</td><td>0.015447</td><td>1.191676</td><td>-0.189498</td></tr>
+            <tr><td>Random Forest</td><td>0.001303</td><td>0.015436</td><td>1.339872</td><td>-0.148453</td></tr>
+            <tr><td>Linear Regression</td><td>-0.000548</td><td>0.015493</td><td>-0.562134</td><td>-0.253885</td></tr>
+        </table>
+
+        <h3>9.3 Volatility Baselines</h3>
+        <p>GARCH(1,1) is compared with simpler volatility benchmarks using realized squared returns <code>r_t^2</code> as the evaluation target (with consistent scaling across methods). Lower values indicate better predictive performance.</p>
+        <table>
+            <tr><th>Volatility Model</th><th>Vol_MSE</th><th>Vol_MAE</th></tr>
+            <tr><td>EWMA (lambda = 0.94)</td><td>27.009853</td><td>2.602737</td></tr>
+            <tr><td>Historical Variance (window = 20)</td><td>24.944041</td><td>2.495650</td></tr>
+            <tr><td>GARCH(1,1)</td><td>22.159269</td><td>2.549942</td></tr>
+        </table>
+
+        <h3>9.4 Risk Metrics: VaR/CVaR and Kupiec Backtest</h3>
+        <p>Historical VaR/CVaR are estimated on the training sample. Kupiec's proportion-of-failures test is applied on the test sample for two VaR specifications; well-calibrated VaR should not yield excessively small p-values.</p>
+        <table>
+            <tr><th>Item</th><th>Value</th></tr>
+            <tr><td>Training Historical VaR (alpha=0.05)</td><td>-0.032095</td></tr>
+            <tr><td>Training Historical CVaR (alpha=0.05)</td><td>-0.046468</td></tr>
+            <tr><td>Kupiec Test (Historical VaR) p-value</td><td>0.024109 (reject at 5%)</td></tr>
+            <tr><td>Kupiec Test (EWMA-Normal VaR) p-value</td><td>0.434797 (do not reject)</td></tr>
+        </table>
+
+        <h2>10. Robustness Check: AAPL vs MSFT</h2>
+        <p>The return-forecasting exercise is repeated for MSFT as a robustness check to evaluate whether the AAPL findings generalize to another large-cap technology stock.</p>
+        <table>
+            <tr>
+                <th>Dataset</th>
+                <th>Model</th>
+                <th>MSE</th>
+                <th>MAE</th>
+                <th>RMSE</th>
+                <th>Directional Accuracy</th>
+            </tr>
+            <tr><td>AAPL</td><td>Historical Mean</td><td>0.000238041</td><td>0.011183292</td><td>0.015428590</td><td>0.583969</td></tr>
+            <tr><td>AAPL</td><td>ARIMA(1,0,1)</td><td>0.000238044</td><td>0.011183607</td><td>0.015428689</td><td>0.583969</td></tr>
+            <tr><td>AAPL</td><td>Linear Regression</td><td>0.000264593</td><td>0.012060099</td><td>0.016266328</td><td>0.465649</td></tr>
+            <tr><td>AAPL</td><td>Random Forest</td><td>0.000238599</td><td>0.011201200</td><td>0.015446666</td><td>0.599237</td></tr>
+            <tr><td>MSFT</td><td>Historical Mean</td><td>0.000234945</td><td>0.010115740</td><td>0.015327910</td><td>0.540000</td></tr>
+            <tr><td>MSFT</td><td>ARIMA(1,0,1)</td><td>0.000234878</td><td>0.010111787</td><td>0.015325724</td><td>0.540000</td></tr>
+            <tr><td>MSFT</td><td>Linear Regression</td><td>0.000246125</td><td>0.010491840</td><td>0.015688360</td><td>0.484000</td></tr>
+            <tr><td>MSFT</td><td>Random Forest</td><td>0.000239132</td><td>0.010448032</td><td>0.015463887</td><td>0.444000</td></tr>
+        </table>
+        <p><strong>Interpretation:</strong> AAPL slightly favors Random Forest in directional accuracy, whereas MSFT favors ARIMA and the historical-mean benchmark. The ranking is therefore not universal across assets. The appropriate conclusion is conditional: machine-learning models may help for some assets, but do not reliably dominate classical benchmarks.</p>
+
+        <h2>11. References</h2>
+        <ul>
+            <li>Tsay, R. S. (2010). <em>Analysis of Financial Time Series</em>. John Wiley & Sons.</li>
+            <li>Box, G. E. P., et al. (2015). <em>Time Series Analysis: Forecasting and Control</em>.</li>
+            <li>Scikit-learn documentation on Ensemble Methods and Random Forests.</li>
+            <li>Statsmodels documentation on Time Series Analysis.</li>
+            <li>J.P. Morgan / Reuters (1996). <em>RiskMetrics Technical Document</em> (EWMA volatility style).</li>
+            <li>AAPL daily price CSV (used as reproducible fallback dataset): <a href="https://github.com/dengyishuo/R-for-finance/blob/master/AAPL.csv">https://github.com/dengyishuo/R-for-finance/blob/master/AAPL.csv</a></li>
+            <li>MSFT daily price CSV (used as reproducible fallback dataset): <a href="https://github.com/GigasoftInc/wpf-chart-financial-ohlc-trading-signals-proessentials/blob/main/MSFT.csv">https://github.com/GigasoftInc/wpf-chart-financial-ohlc-trading-signals-proessentials/blob/main/MSFT.csv</a></li>
+        </ul>
+    </div>
+</body>
+</html>

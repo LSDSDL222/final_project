@@ -1,0 +1,245 @@
+{
+  "AAPL": {
+    "ticker": "AAPL",
+    "rows": 1314,
+    "start": "2020-01-03",
+    "end": "2025-03-26",
+    "stationary": true,
+    "stationarity": {
+      "ADF": {
+        "Test Statistic": -11.618731543477708,
+        "p-value": 2.4132766897626703e-21,
+        "Lags Used": 8,
+        "Number of Observations Used": 1305,
+        "Critical Values": {
+          "1%": -3.4353708501743654,
+          "5%": -2.8637572934525286,
+          "10%": -2.56795049999266
+        },
+        "Null Hypothesis": "Unit root exists (non-stationary)"
+      },
+      "KPSS": {
+        "Test Statistic": 0.1423054607628273,
+        "p-value": 0.1,
+        "Lags Used": 7,
+        "Critical Values": {
+          "10%": 0.347,
+          "5%": 0.463,
+          "2.5%": 0.574,
+          "1%": 0.739
+        },
+        "Null Hypothesis": "Stationary (level-stationary)"
+      }
+    },
+    "return_metrics_common_test": {
+      "Historical Mean": {
+        "MSE": 0.0002380414039464036,
+        "MAE": 0.011183291610105565,
+        "RMSE": 0.0154285904717963,
+        "Directional_Accuracy": 0.583969465648855,
+        "n_common_test": 262
+      },
+      "ARIMA(1,0,1)": {
+        "MSE": 0.0002380444309322159,
+        "MAE": 0.01118360733686517,
+        "RMSE": 0.015428688568125805,
+        "Directional_Accuracy": 0.583969465648855,
+        "n_common_test": 262
+      },
+      "Linear Regression": {
+        "MSE": 0.0002645934195699135,
+        "MAE": 0.012060099113477354,
+        "RMSE": 0.016266327783796608,
+        "Directional_Accuracy": 0.46564885496183206,
+        "n_common_test": 262
+      },
+      "Random Forest": {
+        "MSE": 0.00023859948981950997,
+        "MAE": 0.011201200152993451,
+        "RMSE": 0.015446665977469376,
+        "Directional_Accuracy": 0.5992366412213741,
+        "n_common_test": 262
+      }
+    },
+    "garch_metrics": {
+      "Vol_MSE": 22.15926895984592,
+      "Vol_MAE": 2.549941972811244
+    }
+  },
+  "MSFT": {
+    "ticker": "MSFT",
+    "rows": 1255,
+    "start": "2021-01-05",
+    "end": "2026-01-02",
+    "stationary": true,
+    "stationarity": {
+      "ADF": {
+        "Test Statistic": -22.592340207814868,
+        "p-value": 0.0,
+        "Lags Used": 2,
+        "Number of Observations Used": 1252,
+        "Critical Values": {
+          "1%": -3.4355838322867998,
+          "5%": -2.863851267837805,
+          "10%": -2.5680005460145554
+        },
+        "Null Hypothesis": "Unit root exists (non-stationary)"
+      },
+      "KPSS": {
+        "Test Statistic": 0.06145940565931757,
+        "p-value": 0.1,
+        "Lags Used": 8,
+        "Critical Values": {
+          "10%": 0.347,
+          "5%": 0.463,
+          "2.5%": 0.574,
+          "1%": 0.739
+        },
+        "Null Hypothesis": "Stationary (level-stationary)"
+      }
+    },
+    "return_metrics_common_test": {
+      "Historical Mean": {
+        "MSE": 0.00023494481685758272,
+        "MAE": 0.010115740236565177,
+        "RMSE": 0.015327909735433031,
+        "Directional_Accuracy": 0.54,
+        "n_common_test": 250
+      },
+      "ARIMA(1,0,1)": {
+        "MSE": 0.00023487780513410642,
+        "MAE": 0.010111787401274776,
+        "RMSE": 0.015325723641450227,
+        "Directional_Accuracy": 0.54,
+        "n_common_test": 250
+      },
+      "Linear Regression": {
+        "MSE": 0.00024612464985354887,
+        "MAE": 0.01049184002509449,
+        "RMSE": 0.015688360330306954,
+        "Directional_Accuracy": 0.484,
+        "n_common_test": 250
+      },
+      "Random Forest": {
+        "MSE": 0.00023913179692305786,
+        "MAE": 0.010448031850731428,
+        "RMSE": 0.015463886863368402,
+        "Directional_Accuracy": 0.444,
+        "n_common_test": 250
+      }
+    },
+    "garch_metrics": {
+      "Vol_MSE": 61.942496137330814,
+      "Vol_MAE": 2.861398125267439
+    }
+  },
+  "report_ready": {
+    "robustness_return_table": [
+      {
+        "Dataset": "AAPL",
+        "Model": "Historical Mean",
+        "MSE": 0.0002380414039464036,
+        "MAE": 0.011183291610105565,
+        "RMSE": 0.0154285904717963,
+        "Directional_Accuracy": 0.583969465648855,
+        "Common_Test_Size": 262,
+        "MSE_str": "0.000238",
+        "MAE_str": "0.011183",
+        "RMSE_str": "0.015429",
+        "Directional_Accuracy_str": "0.583969"
+      },
+      {
+        "Dataset": "AAPL",
+        "Model": "ARIMA(1,0,1)",
+        "MSE": 0.0002380444309322159,
+        "MAE": 0.01118360733686517,
+        "RMSE": 0.015428688568125805,
+        "Directional_Accuracy": 0.583969465648855,
+        "Common_Test_Size": 262,
+        "MSE_str": "0.000238",
+        "MAE_str": "0.011184",
+        "RMSE_str": "0.015429",
+        "Directional_Accuracy_str": "0.583969"
+      },
+      {
+        "Dataset": "AAPL",
+        "Model": "Linear Regression",
+        "MSE": 0.0002645934195699135,
+        "MAE": 0.012060099113477354,
+        "RMSE": 0.016266327783796608,
+        "Directional_Accuracy": 0.46564885496183206,
+        "Common_Test_Size": 262,
+        "MSE_str": "0.000265",
+        "MAE_str": "0.012060",
+        "RMSE_str": "0.016266",
+        "Directional_Accuracy_str": "0.465649"
+      },
+      {
+        "Dataset": "AAPL",
+        "Model": "Random Forest",
+        "MSE": 0.00023859948981950997,
+        "MAE": 0.011201200152993451,
+        "RMSE": 0.015446665977469376,
+        "Directional_Accuracy": 0.5992366412213741,
+        "Common_Test_Size": 262,
+        "MSE_str": "0.000239",
+        "MAE_str": "0.011201",
+        "RMSE_str": "0.015447",
+        "Directional_Accuracy_str": "0.599237"
+      },
+      {
+        "Dataset": "MSFT",
+        "Model": "Historical Mean",
+        "MSE": 0.00023494481685758272,
+        "MAE": 0.010115740236565177,
+        "RMSE": 0.015327909735433031,
+        "Directional_Accuracy": 0.54,
+        "Common_Test_Size": 250,
+        "MSE_str": "0.000235",
+        "MAE_str": "0.010116",
+        "RMSE_str": "0.015328",
+        "Directional_Accuracy_str": "0.540000"
+      },
+      {
+        "Dataset": "MSFT",
+        "Model": "ARIMA(1,0,1)",
+        "MSE": 0.00023487780513410642,
+        "MAE": 0.010111787401274776,
+        "RMSE": 0.015325723641450227,
+        "Directional_Accuracy": 0.54,
+        "Common_Test_Size": 250,
+        "MSE_str": "0.000235",
+        "MAE_str": "0.010112",
+        "RMSE_str": "0.015326",
+        "Directional_Accuracy_str": "0.540000"
+      },
+      {
+        "Dataset": "MSFT",
+        "Model": "Linear Regression",
+        "MSE": 0.00024612464985354887,
+        "MAE": 0.01049184002509449,
+        "RMSE": 0.015688360330306954,
+        "Directional_Accuracy": 0.484,
+        "Common_Test_Size": 250,
+        "MSE_str": "0.000246",
+        "MAE_str": "0.010492",
+        "RMSE_str": "0.015688",
+        "Directional_Accuracy_str": "0.484000"
+      },
+      {
+        "Dataset": "MSFT",
+        "Model": "Random Forest",
+        "MSE": 0.00023913179692305786,
+        "MAE": 0.010448031850731428,
+        "RMSE": 0.015463886863368402,
+        "Directional_Accuracy": 0.444,
+        "Common_Test_Size": 250,
+        "MSE_str": "0.000239",
+        "MAE_str": "0.010448",
+        "RMSE_str": "0.015464",
+        "Directional_Accuracy_str": "0.444000"
+      }
+    ],
+    "interpretation_summary": "On AAPL, Random Forest direction accuracy is 0.599237 versus 0.583969 for ARIMA(1,0,1). On MSFT, Random Forest direction accuracy is 0.444000 versus 0.540000 for ARIMA(1,0,1). This supports the robustness conclusion in report.html that model ranking is asset-dependent."
+  }
+}
